@@ -40,6 +40,37 @@ jobs:
         run: |
           unzip -q PRO_AI_Android_Starter.zip -d source
 
+      - name: Fix Java Kotlin Compatibility
+        run: |
+          cat > source/ProAI_Android/app/build.gradle.kts <<'EOF'
+          plugins {
+              id("com.android.application")
+              id("org.jetbrains.kotlin.android")
+          }
+
+          android {
+              namespace = "com.proai.assistant"
+              compileSdk = 35
+
+              defaultConfig {
+                  applicationId = "com.proai.assistant"
+                  minSdk = 26
+                  targetSdk = 35
+                  versionCode = 1
+                  versionName = "1.0"
+              }
+
+              compileOptions {
+                  sourceCompatibility = JavaVersion.VERSION_17
+                  targetCompatibility = JavaVersion.VERSION_17
+              }
+
+              kotlinOptions {
+                  jvmTarget = "17"
+              }
+          }
+          EOF
+
       - name: Build PRO AI APK
         uses: gradle/gradle-build-action@v3
         with:

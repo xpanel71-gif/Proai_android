@@ -24,16 +24,18 @@ jobs:
 
       - name: Set up Android SDK
         uses: android-actions/setup-android@v3
-        with:
-          accept-android-sdk-licenses: true
-          packages: |
-            platforms;android-35
-            build-tools;35.0.0
 
-      - name: Extract Android project
+      - name: Accept licenses
+        run: yes | sdkmanager --licenses
+
+      - name: Install Android packages
+        run: |
+          sdkmanager "platforms;android-35"
+          sdkmanager "build-tools;35.0.0"
+
+      - name: Extract project ZIP
         run: |
           unzip -q PRO_AI_Android_Starter.zip -d source
-          ls -la source
 
       - name: Build PRO AI APK
         uses: gradle/gradle-build-action@v3
